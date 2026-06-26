@@ -162,11 +162,6 @@ def admin_orders():
     all_orders = Order.query.order_by(Order.created_at.desc()).all()
     return render_template('admin/orders.html', orders=all_orders)
 
-@app.route('/')
-def home():
-    products = Product.query.all()
-    return render_template('index.html', products=products)
-
 # -------- SETUP ----------
 @app.cli.command('init-db')
 def init_db():
