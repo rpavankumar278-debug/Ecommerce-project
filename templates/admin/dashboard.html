@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a class="btn" href="{{ url_for('add_product') }}">+ Add Product</a>
+<a class="btn" href="{{ url_for('admin_orders') }}">View Orders</a>
+<table>
+<tr><th>Name</th><th>Price</th><th>Stock</th><th></th></tr>
+{% for p in products %}
+<tr>
+  <td>{{ p.name }}</td><td>₹{{ p.price }}</td><td>{{ p.stock }}</td>
+  <td><a href="{{ url_for('delete_product', pid=p.id) }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

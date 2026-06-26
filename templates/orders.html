@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Orders</h2>
+{% for o in orders %}
+<div class="card">
+  <p>Order #{{ o.id }} — ₹{{ o.total }} — {{ o.status }} — {{ o.created_at.strftime('%Y-%m-%d') }}</p>
+  <ul>{% for it in o.items %}<li>{{ it.product.name }} x {{ it.quantity }} = ₹{{ it.price * it.quantity }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endblock %}

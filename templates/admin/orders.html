@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Orders</h2>
+{% for o in orders %}
+<div class="card">
+  <p>Order #{{ o.id }} — User: {{ o.user.name }} — ₹{{ o.total }} — {{ o.status }}</p>
+</div>
+{% endfor %}
+{% endblock %}

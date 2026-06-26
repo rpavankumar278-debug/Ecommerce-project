@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="product-detail">
+  <img src="{{ url_for('static', filename='images/' + p.image) if p.image else '' }}" width="300">
+  <h2>{{ p.name }}</h2>
+  <p>{{ p.description }}</p>
+  <p><b>₹{{ p.price }}</b> | Stock: {{ p.stock }}</p>
+  <a class="btn" href="{{ url_for('add_to_cart', pid=p.id) }}">Add to Cart</a>
+</div>
+{% endblock %}

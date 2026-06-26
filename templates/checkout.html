@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Confirm Order</h2>
+<p>Total amount: <b>₹{{ total }}</b></p>
+<form method="POST">
+  <button class="btn" type="submit">Place Order (Cash on Delivery)</button>
+</form>
+{% endblock %}
